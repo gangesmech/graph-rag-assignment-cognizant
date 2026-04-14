@@ -1,0 +1,11 @@
+openai
+neo4j
+python-dotenv
+langchain-openai
+langchain-core
+langchain-text-splitters
+unstructured[pdf]
+pdfminer.six
+rapidfuzz
+pi-heif
+langchain-neo4j

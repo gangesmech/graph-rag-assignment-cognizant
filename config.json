@@ -1,0 +1,28 @@
+{
+    "pipeline": {
+        "debug_mode": false,
+        "source_pdf_path": "data/commercial_property_insurance.pdf",
+        "pages_output_dir": "data/pages",
+        "pages_to_include": 50,
+        "max_workers": 8
+    },
+    "chunking": {
+        "max_chunk_size": 1000,
+        "chunk_overlap": 100
+    },
+    "data_cleaning": {
+        "min_chars": 50,
+        "min_words": 10
+    },
+    "llm": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.0
+    },
+    "knowledge_graph": {
+        "resolver_threshold": 85.0
+    },
+    "prompts": {
+        "cypher_generation": "prompts/cypher_generation.txt",
+        "unified_extraction": "prompts/unified_extraction.txt"
+    }
+}

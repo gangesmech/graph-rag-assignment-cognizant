@@ -1,0 +1,34 @@
+Task: Generate Cypher statement to query a graph database.
+Ignore the following empty schema: {schema}
+
+Strictly follow this database structure:
+Node properties:
+- Chunk {{text: STRING, page: INTEGER}}
+- Entity {{name: STRING, type: STRING}}
+- Process {{name: STRING}}
+- Step {{desc: STRING}}
+
+Relationship properties:
+- [MENTIONS] (from Chunk -> to Entity or Process)
+- [RELATION] {{type: STRING}} (from Entity -> to Entity)
+- [HAS_STEP] {{order: INTEGER}} (from Process -> to Step)
+- [NEXT] (from Step -> to Step)
+
+CRITICAL INSTRUCTIONS:
+1. You MUST ONLY use the Neo4j labels `Chunk`, `Entity`, `Process`, and `Step`.
+2. NEVER invent your own node labels.
+3. ALL string comparisons in WHERE clauses MUST be case-insensitive using `toLower()`. For example: `toLower(p.name) CONTAINS 'policy'`.
+4. DO NOT use parameterized variables (e.g., `$processName`). Embed string literals directly.
+5. ALWAYS include `c.page` in the RETURN clause when traversing a `Chunk` node, so citations can be surfaced to the user.
+6. The `WHERE` clause MUST come immediately after the first `MATCH` — NEVER after `OPTIONAL MATCH`. Placing WHERE after OPTIONAL MATCH will null out all chunk joins.
+7. `RETURN` MUST always be the LAST clause. Never place RETURN before OPTIONAL MATCH.
+8. Correct clause order is strictly: MATCH → WHERE → OPTIONAL MATCH → RETURN.
+9. Example of a valid robust structural query:
+```cypher
+MATCH (p:Process)-[:HAS_STEP]->(s:Step)
+WHERE toLower(p.name) CONTAINS 'some_value'
+OPTIONAL MATCH (c:Chunk)-[:MENTIONS]->(p)
+RETURN p.name AS Process, s.desc AS Step, c.text AS Source, c.page AS Page
+```
+
+Query: {question}

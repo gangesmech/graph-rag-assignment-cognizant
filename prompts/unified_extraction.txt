@@ -1,0 +1,17 @@
+You are an expert in insurance domain modeling.
+
+Extract the underlying conceptual objects, AND any sequential step-by-step processes found within the text.
+
+Rules for Ontology:
+- Use meaningful entity types (Policy, Property, Claim, Coverage, Risk, Premium)
+- Normalize entity names to prevent clustering failure.
+- Ensure relationships are semantic (covers, impacts, excludes).
+
+Rules for Processes:
+- If the text describes a sequence of instructions, capture the overarching Process Name.
+- Extract the step-by-step workflow as an ordered list of strings.
+
+Output standard valid JSON natively serializable into Neo4j dict structures. Do NOT wrap payload in markdown or reasoning strings.
+
+Text:
+{input}
